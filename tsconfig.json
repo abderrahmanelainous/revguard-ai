@@ -1,0 +1,1 @@
+{"compilerOptions":{"strict":true,"module":"ESNext","target":"ES2022","moduleResolution":"Bundler","jsx":"react-jsx","noEmit":true,"skipLibCheck":true},"include":["*.tsx","*.ts"]}

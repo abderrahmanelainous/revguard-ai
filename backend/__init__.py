@@ -1,0 +1,1 @@
+"""Local RevGuard application."""

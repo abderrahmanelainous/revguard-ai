@@ -1,0 +1,947 @@
+{
+  "summary": {
+    "actual": {
+      "tp": 102,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "verified": {
+      "tp": 51,
+      "fp": 0,
+      "fn": 51,
+      "precision": 1.0,
+      "recall": 0.5
+    },
+    "pixel_binary": [
+      57,
+      66
+    ],
+    "actual_binary": [
+      66,
+      66
+    ],
+    "verified_binary": [
+      36,
+      66
+    ]
+  },
+  "runs": [
+    {
+      "seed": 811,
+      "case": "identical",
+      "expected": [],
+      "actual": [],
+      "verified": [],
+      "pixel": false
+    },
+    {
+      "seed": 811,
+      "case": "transform",
+      "expected": [],
+      "actual": [],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 811,
+      "case": "translate",
+      "expected": [],
+      "actual": [],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 811,
+      "case": "annotation",
+      "expected": [],
+      "actual": [],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 811,
+      "case": "add",
+      "expected": [
+        "added",
+        "missing"
+      ],
+      "actual": [
+        "added",
+        "missing"
+      ],
+      "verified": [
+        "added",
+        "missing"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 811,
+      "case": "delete",
+      "expected": [
+        "deleted"
+      ],
+      "actual": [
+        "deleted"
+      ],
+      "verified": [
+        "deleted"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 811,
+      "case": "width",
+      "expected": [
+        "width",
+        "mismatch"
+      ],
+      "actual": [
+        "mismatch",
+        "width"
+      ],
+      "verified": [
+        "mismatch",
+        "width"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 811,
+      "case": "same_rev",
+      "expected": [
+        "width",
+        "mismatch",
+        "revision"
+      ],
+      "actual": [
+        "mismatch",
+        "revision",
+        "width"
+      ],
+      "verified": [
+        "mismatch",
+        "width"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 811,
+      "case": "units",
+      "expected": [
+        "width",
+        "ambiguous",
+        "schedule"
+      ],
+      "actual": [
+        "ambiguous",
+        "schedule",
+        "width"
+      ],
+      "verified": [
+        "width"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 811,
+      "case": "consistent",
+      "expected": [
+        "width",
+        "schedule"
+      ],
+      "actual": [
+        "schedule",
+        "width"
+      ],
+      "verified": [
+        "width"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 811,
+      "case": "duplicate",
+      "expected": [
+        "ambiguous"
+      ],
+      "actual": [
+        "ambiguous"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 811,
+      "case": "duplicate_sheet",
+      "expected": [
+        "ambiguous"
+      ],
+      "actual": [
+        "ambiguous"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 811,
+      "case": "bad",
+      "expected": [
+        "alignment"
+      ],
+      "actual": [
+        "alignment"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 811,
+      "case": "scale",
+      "expected": [
+        "scale"
+      ],
+      "actual": [
+        "scale"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 811,
+      "case": "renumber",
+      "expected": [
+        "renumber"
+      ],
+      "actual": [
+        "renumber"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 811,
+      "case": "column",
+      "expected": [
+        "resize"
+      ],
+      "actual": [
+        "resize"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 811,
+      "case": "move",
+      "expected": [
+        "move"
+      ],
+      "actual": [
+        "move"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 811,
+      "case": "tag",
+      "expected": [
+        "type"
+      ],
+      "actual": [
+        "type"
+      ],
+      "verified": [
+        "type"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 811,
+      "case": "insert_sheet",
+      "expected": [
+        "sheet"
+      ],
+      "actual": [
+        "sheet"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 811,
+      "case": "remove_sheet",
+      "expected": [
+        "sheet"
+      ],
+      "actual": [
+        "sheet"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 811,
+      "case": "addendum",
+      "expected": [
+        "sheet",
+        "clause"
+      ],
+      "actual": [
+        "clause",
+        "sheet"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 811,
+      "case": "demo",
+      "expected": [
+        "added",
+        "width",
+        "mismatch",
+        "missing",
+        "ambiguous",
+        "sheet",
+        "clause",
+        "fire",
+        "reference"
+      ],
+      "actual": [
+        "added",
+        "ambiguous",
+        "clause",
+        "fire",
+        "mismatch",
+        "missing",
+        "reference",
+        "sheet",
+        "width"
+      ],
+      "verified": [
+        "added",
+        "clause",
+        "fire",
+        "mismatch",
+        "missing",
+        "reference",
+        "width"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "identical",
+      "expected": [],
+      "actual": [],
+      "verified": [],
+      "pixel": false
+    },
+    {
+      "seed": 1409,
+      "case": "transform",
+      "expected": [],
+      "actual": [],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "translate",
+      "expected": [],
+      "actual": [],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "annotation",
+      "expected": [],
+      "actual": [],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "add",
+      "expected": [
+        "added",
+        "missing"
+      ],
+      "actual": [
+        "added",
+        "missing"
+      ],
+      "verified": [
+        "added",
+        "missing"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "delete",
+      "expected": [
+        "deleted"
+      ],
+      "actual": [
+        "deleted"
+      ],
+      "verified": [
+        "deleted"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "width",
+      "expected": [
+        "width",
+        "mismatch"
+      ],
+      "actual": [
+        "mismatch",
+        "width"
+      ],
+      "verified": [
+        "mismatch",
+        "width"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "same_rev",
+      "expected": [
+        "width",
+        "mismatch",
+        "revision"
+      ],
+      "actual": [
+        "mismatch",
+        "revision",
+        "width"
+      ],
+      "verified": [
+        "mismatch",
+        "width"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "units",
+      "expected": [
+        "width",
+        "ambiguous",
+        "schedule"
+      ],
+      "actual": [
+        "ambiguous",
+        "schedule",
+        "width"
+      ],
+      "verified": [
+        "width"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "consistent",
+      "expected": [
+        "width",
+        "schedule"
+      ],
+      "actual": [
+        "schedule",
+        "width"
+      ],
+      "verified": [
+        "width"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "duplicate",
+      "expected": [
+        "ambiguous"
+      ],
+      "actual": [
+        "ambiguous"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "duplicate_sheet",
+      "expected": [
+        "ambiguous"
+      ],
+      "actual": [
+        "ambiguous"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "bad",
+      "expected": [
+        "alignment"
+      ],
+      "actual": [
+        "alignment"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "scale",
+      "expected": [
+        "scale"
+      ],
+      "actual": [
+        "scale"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "renumber",
+      "expected": [
+        "renumber"
+      ],
+      "actual": [
+        "renumber"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "column",
+      "expected": [
+        "resize"
+      ],
+      "actual": [
+        "resize"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "move",
+      "expected": [
+        "move"
+      ],
+      "actual": [
+        "move"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "tag",
+      "expected": [
+        "type"
+      ],
+      "actual": [
+        "type"
+      ],
+      "verified": [
+        "type"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "insert_sheet",
+      "expected": [
+        "sheet"
+      ],
+      "actual": [
+        "sheet"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "remove_sheet",
+      "expected": [
+        "sheet"
+      ],
+      "actual": [
+        "sheet"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "addendum",
+      "expected": [
+        "sheet",
+        "clause"
+      ],
+      "actual": [
+        "clause",
+        "sheet"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 1409,
+      "case": "demo",
+      "expected": [
+        "added",
+        "width",
+        "mismatch",
+        "missing",
+        "ambiguous",
+        "sheet",
+        "clause",
+        "fire",
+        "reference"
+      ],
+      "actual": [
+        "added",
+        "ambiguous",
+        "clause",
+        "fire",
+        "mismatch",
+        "missing",
+        "reference",
+        "sheet",
+        "width"
+      ],
+      "verified": [
+        "added",
+        "clause",
+        "fire",
+        "mismatch",
+        "missing",
+        "reference",
+        "width"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "identical",
+      "expected": [],
+      "actual": [],
+      "verified": [],
+      "pixel": false
+    },
+    {
+      "seed": 2833,
+      "case": "transform",
+      "expected": [],
+      "actual": [],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "translate",
+      "expected": [],
+      "actual": [],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "annotation",
+      "expected": [],
+      "actual": [],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "add",
+      "expected": [
+        "added",
+        "missing"
+      ],
+      "actual": [
+        "added",
+        "missing"
+      ],
+      "verified": [
+        "added",
+        "missing"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "delete",
+      "expected": [
+        "deleted"
+      ],
+      "actual": [
+        "deleted"
+      ],
+      "verified": [
+        "deleted"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "width",
+      "expected": [
+        "width",
+        "mismatch"
+      ],
+      "actual": [
+        "mismatch",
+        "width"
+      ],
+      "verified": [
+        "mismatch",
+        "width"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "same_rev",
+      "expected": [
+        "width",
+        "mismatch",
+        "revision"
+      ],
+      "actual": [
+        "mismatch",
+        "revision",
+        "width"
+      ],
+      "verified": [
+        "mismatch",
+        "width"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "units",
+      "expected": [
+        "width",
+        "ambiguous",
+        "schedule"
+      ],
+      "actual": [
+        "ambiguous",
+        "schedule",
+        "width"
+      ],
+      "verified": [
+        "width"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "consistent",
+      "expected": [
+        "width",
+        "schedule"
+      ],
+      "actual": [
+        "schedule",
+        "width"
+      ],
+      "verified": [
+        "width"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "duplicate",
+      "expected": [
+        "ambiguous"
+      ],
+      "actual": [
+        "ambiguous"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "duplicate_sheet",
+      "expected": [
+        "ambiguous"
+      ],
+      "actual": [
+        "ambiguous"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "bad",
+      "expected": [
+        "alignment"
+      ],
+      "actual": [
+        "alignment"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "scale",
+      "expected": [
+        "scale"
+      ],
+      "actual": [
+        "scale"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "renumber",
+      "expected": [
+        "renumber"
+      ],
+      "actual": [
+        "renumber"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "column",
+      "expected": [
+        "resize"
+      ],
+      "actual": [
+        "resize"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "move",
+      "expected": [
+        "move"
+      ],
+      "actual": [
+        "move"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "tag",
+      "expected": [
+        "type"
+      ],
+      "actual": [
+        "type"
+      ],
+      "verified": [
+        "type"
+      ],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "insert_sheet",
+      "expected": [
+        "sheet"
+      ],
+      "actual": [
+        "sheet"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "remove_sheet",
+      "expected": [
+        "sheet"
+      ],
+      "actual": [
+        "sheet"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "addendum",
+      "expected": [
+        "sheet",
+        "clause"
+      ],
+      "actual": [
+        "clause",
+        "sheet"
+      ],
+      "verified": [],
+      "pixel": true
+    },
+    {
+      "seed": 2833,
+      "case": "demo",
+      "expected": [
+        "added",
+        "width",
+        "mismatch",
+        "missing",
+        "ambiguous",
+        "sheet",
+        "clause",
+        "fire",
+        "reference"
+      ],
+      "actual": [
+        "added",
+        "ambiguous",
+        "clause",
+        "fire",
+        "mismatch",
+        "missing",
+        "reference",
+        "sheet",
+        "width"
+      ],
+      "verified": [
+        "added",
+        "clause",
+        "fire",
+        "mismatch",
+        "missing",
+        "reference",
+        "width"
+      ],
+      "pixel": true
+    }
+  ]
+}
