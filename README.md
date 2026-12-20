@@ -1,27 +1,38 @@
 # RevGuard AI
 
-**Compare engineering drawings and trace each discrepancy back to the source.**
+Find changes in engineering drawings and check whether the schedules and specifications agree with the latest revision.
 
 [![Offline checks](https://github.com/abderrahmanelainous/revguard-ai/actions/workflows/check.yml/badge.svg)](https://github.com/abderrahmanelainous/revguard-ai/actions/workflows/check.yml)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-0E685F)
 ![React 19](https://img.shields.io/badge/React-19-20282F)
-![Offline first](https://img.shields.io/badge/Analysis-offline_first-0E685F)
 
-[Quick start](#quick-start) · [Sample drawings](samples/) · [Benchmark data](results.json) · [Mobile preview](docs/mobile.png)
+[Run locally](#quick-start) · [Sample files](samples/) · [Benchmark results](results.json) · [Mobile view](docs/mobile.png)
 
-![The Revision Desk comparing two floor plans with linked findings](docs/revision-desk.png)
+![Two revisions of a floor plan with changes marked on the drawings and linked to a list of findings](docs/revision-desk.png)
 
-## What changed on sheet A-101?
+## From a drawing change to a review decision
 
-Door **D02** grew from 900 to 1050 mm, but the schedule still says 900 mm. The revised plan also shows **D03**, which has no schedule row. RevGuard flags both conflicts and lets a reviewer inspect the drawing, read the CSV evidence and record a decision.
+A door gets wider on the floor plan. The door schedule still lists the old width. A visual comparison shows where the drawing changed, but the discrepancy only becomes clear when you check the schedule.
 
-| Stage | What the reviewer sees |
-| --- | --- |
-| Compare | Paired drawings, registered overlays and numbered source markers |
-| Verify | Independent text checks, schedule rows, references and unresolved ambiguities |
-| Report | Reviewer decisions, corrections, draft RFI questions and a gated JSON export |
+RevGuard puts the drawing region, the schedule row and the relevant clause in one review workflow. Each finding retains its source references so another reviewer can trace the decision back to the documents.
 
-The demo uses fictional vector PDFs and CSVs. The core comparison runs locally without a model download or API key. Gemini is optional for interpreting a sample clause.
+### Example from the Harbour sample
+
+Compare [plan A](samples/A.pdf) with [plan B](samples/B.pdf) and the [issue B schedule](samples/B.csv).
+
+| Item | What the documents show | What to review |
+| --- | --- | --- |
+| D02 width | The plan changes from 900 to 1050 mm. The schedule still says 900 mm. | Which width should the schedule carry? |
+| D03 opening | The new plan shows an 850 mm door. The supplied schedule has no D03 row. | Does the schedule need a new entry? |
+| D02 fire rating | Clause 08.1 changes from 30 to 60 minutes. The schedule still lists 30. | Which requirement applies to this opening? |
+| A-801 | Two pages carry the same sheet number. | Identify the correct sheet before comparing revisions. |
+
+## Review a revision
+
+1. **Load two releases.** Upload a PDF for each issue and its optional CSV schedule, or select **Open sample comparison**.
+2. **Inspect the drawings.** Switch between split view and overlay. RevGuard uses four control marks to account for small shifts, rotations and scale changes. If the marks disagree, it disables overlay.
+3. **Check the evidence.** Select a finding in the Change Rail to see the source region and text. A second PDF reader and a separate CSV lookup corroborate supported claims. Findings without enough independent evidence stay visible for manual review.
+4. **Record a decision.** Approve, reject or correct a finding with a reviewer name and reason. Export a draft JSON register with suggested RFI questions at any time. A reviewed export requires a decision on every finding. Corrections reopen review.
 
 ## Quick start
 
@@ -44,50 +55,55 @@ python -m backend.server
 
 Open [the Revision Desk](http://127.0.0.1:8766) and choose **Open sample comparison**. The [API explorer](http://127.0.0.1:8766/docs) is available on the same server.
 
-## Evaluation at a glance
+## Supported documents
 
-| Method | Correct case classifications | Rule categories recovered |
+RevGuard currently recognizes the drawing conventions in the [sample package](samples/). Start with those files to check whether your exports follow the same conventions.
+
+| Input | Supported format |
+| --- | --- |
+| Drawings | Two flattened, unencrypted vector PDFs with selectable text. Each file can contain up to 12 pages and 4 MB. Scans require manual review. |
+| Sheet identity | Visible labels such as `SHEET A-101`, `REV A` and `DOCUMENT / PLAN`. Other recognized roles are `DETAIL`, `SPEC` and `ADDENDUM`. |
+| Symbols | Door labels such as `D02 900 mm T1` beside square outlines, and column tags beside filled rectangles. |
+| Written requirements | Numbered `CLAUSE`, `AMEND` and `NOTE` lines. Explicit `REF` labels link related sheets. |
+| Door schedule | UTF-8 CSV with header `id,width,unit,fire_min`. Up to 500 rows and 64 KB per release. Metric widths convert to millimetres. Imperial units require review. |
+
+A missing schedule produces a coverage warning. RevGuard only reports an absent row when it has a schedule to search. A missing calibration mark prevents physical measurements.
+
+## How analysis works
+
+| Component | Responsibility |
+| --- | --- |
+| [Document processing](backend/source.py) | Extract text and paths with pdfplumber, align pages with NumPy and render previews with PDFium. |
+| [Comparison and verification](backend/engine.py) | Run the LangGraph workflow, compare entities and clauses, check references and verify claims using pypdf and direct CSV reads. |
+| [Local API](backend/server.py) | Store source bytes, findings and decisions in SQLite. Serve page previews, full-text search and review exports through FastAPI. |
+| [Revision Desk](desk.tsx) | Display registered drawings, source markers and review history in React and TypeScript. |
+
+### Local data and optional Gemini access
+
+Core analysis runs locally without an API key or model download. The desktop server stores uploaded files and review history in `revguard.db`. Use trusted files, keep the server on loopback and protect the database like the source documents. This single-user application does not provide multiuser authentication or engineering approval.
+
+The optional [Gemini integration](backend/gemini.py) can send a sample clause for interpretation. It checks returned citations against the supplied text. To enable the sample action, set `GEMINI_API_KEY` privately and set both `GEMINI_ENABLED` and `ALLOW_EXTERNAL_AI` to `true` before starting the server. The upload workflow keeps user drawings local.
+
+## What the benchmark measures
+
+The [benchmark](benchmark.py) runs 22 scenarios on each of three generated layouts. Scenarios include a shifted drawing, a moved annotation, a changed opening and a duplicate identifier.
+
+| Method | Cases correctly classified as having or lacking a reportable finding | Expected rule categories recovered |
 | --- | ---: | ---: |
-| First-page pixel difference | 57 / 66 | — |
-| All candidates | 66 / 66 | 102 / 102 |
-| Independently corroborated only | 36 / 66 | 51 / 102 |
+| First-page pixel comparison | 57 / 66 | — |
+| All candidate findings | 66 / 66 | 102 / 102 |
+| Independently corroborated findings only | 36 / 66 | 51 / 102 |
 
-The 66 synthetic cases share a drawing template. Scores count rule categories per pair. They do not measure localization accuracy or performance on real projects. Uncorroborated findings remain available for manual review.
+A column can change size without any change to its text label. The geometry check detects that difference, while the second text reader cannot confirm it. This is why the desk keeps uncorroborated findings available for review.
 
-> **Scope** · Single-user portfolio prototype for trusted files. It does not certify engineering safety or compliance. Keep the server on loopback and use a private tunnel for remote development.
+The [full results](results.json) count each rule category once per document pair. All layouts share a template. These scores do not measure individual symbol accuracy, marker placement or performance on unfamiliar drawings.
 
-## Three-minute demo
+### Reproduce the checks
 
-1. **0–60 s** Open the sample or upload samples/A.pdf and B.pdf with the matching CSVs. In Compare inspect A-101. Toggle Overlay to factor out rotation, scale and translation. A-201 is a control with no detected entity delta.
-2. **60–120 s** Click the D02 width row. Follow 900 → 1050 mm to the B schedule, which still declares 900 mm. Select D03 to see the actual searched row scope. Inspect the A-801 duplicate and the S-100 fire clause. In Verify search D02.
-3. **120–180 s** Enter a reviewer and reason. Correct a finding and review it again. Open Report for the audit trail and draft RFI JSON. Reviewed JSON requires a nonempty set with each finding approved or rejected. Corrections and reopening block new reviewed exports. Existing downloads cannot be revoked.
-
-## Input contract
-
-Use trusted, native, flattened PDF exports only. Maximum 4,000,000 bytes and 12 pages per release. Visible title tokens include SHEET A-101, REV A, DOCUMENT / PLAN, SPEC, DETAIL or ADDENDUM. Use the samples as the drafting convention. Four filled 8 pt corner marks support similarity registration, with residual at most 1.2 pt. Door labels such as D02 900 mm T1 must sit by square outlines. Column tags match small filled rectangles. Calibration uses a CAL n mm label and a scale line. Missing scale suppresses physical measurements. Text comparison uses numbered CLAUSE, AMEND and NOTE lines. Explicit REF tokens create links. Optional UTF-8 A-601 CSV has header id,width,unit,fire_min with up to 500 rows and 64 KB. Metric units convert to mm. Imperial dimensions trigger manual handling. The width, movement and size settings REV_WIDTH_TOL_MM, REV_MOVE_PT and REV_SIZE_PT default to 0, 6 and 1 and are recorded in runs.
-
-## Components and boundaries
-
-- backend/source.py validates PDFs, extracts pdfplumber words and paths, fits registration with NumPy, hashes source bytes and renders inert PDFium previews. Coordinates are top-left page points. backend/samples.py generates the original fictional files.
-- backend/engine.py runs LangGraph ingestion, comparison, verification and optional advice. Only supported checks with alternate pypdf readings or a fresh CSV lookup get corroborated. Shapes, sheet ambiguity and weak evidence stay manual. Dependency edges record plan, reference, schedule and requirement relationships.
-- backend/server.py provides FastAPI, SQLAlchemy with SQLite WAL, an initial idempotent schema migration, a single worker, restart recovery without cloud retries, FTS5 search, checks on review versions, audit and export. One job is the isolation boundary. Identical bytes and settings reuse a job. Use one process. Thirty jobs per DB. REV_DB selects another local file. Stop the server before archiving a database with its WAL and SHM files. Protect them like the originals. For generated-only cleanup after tests stop the test server and remove only its disposable fixtures directory. Keep real DB files.
-- desk.tsx and desk.css provide the React, TanStack Query and Tailwind workspace. SVG coordinates use the original viewBox and registered matrix. The inspector collapses to a modal on small screens. Keyboard users can select findings through the rail.
-- backend/gemini.py implements opt-in Gemini SDK calls with schema validation and exact citation checks. Provide GEMINI_API_KEY via a private process secret, then use ./run.ps1 -Smoke for a synthetic sentence or -Cloud to enable the sample-only clause button. On Linux set GEMINI_ENABLED and ALLOW_EXTERNAL_AI to true as well. GEMINI_MODEL is configurable. One attempt per enabled demo, no automatic retries. No upload egress to Gemini. Keep third-party tracing disabled. No live usage, model access, billing or quota verified. If a key was disclosed rotate it and keep the replacement out of chat.
-
-## Measured results and limits
-
-Run python -m pytest -q (12 passed), python -m ruff check backend test_desk.py benchmark.py, python -m ruff format --check backend test_desk.py benchmark.py, npm test (2 passed), npm run build (strict tsc and Vite passed) and python benchmark.py. Browser smoke uses node smoke.mjs with Chrome and a fresh disposable REV_DB on port 8766. Copy the four sample files into fixtures first. This test writes a synthetic review. It passed upload, split/overlay, correction, search and draft download. It checked page overflow and inspector opening at 1440×900, 1280×800, 1024×768 and 390×844. Screenshots are in docs/. CI configuration is present. Hosted CI and clean-environment installation were not exercised.
-
-results.json includes all 66 comparisons, 22 mutations across seeds 811, 1409 and 2833 disjoint from development. The inference graph sees only PDF and CSV bytes. The scorer counts rule categories per pair, collapsing repeated hits. It does not measure location accuracy, entity counts or recall on unseen drafting conventions. All layouts share a template. The full candidate set yielded 102 true positives, zero false positives and zero misses. Keeping only corroborated categories yielded 51 true positives and 51 misses. For example a column resize has a vector delta without independent text evidence. It stays visible for review. Binary presence of any expected category was correct for 66/66 candidate sets, 36/66 corroborated-only sets and 57/66 simple first-page pixel comparisons. The baseline reacts to harmless translation. These figures do not establish industrial accuracy.
-
-Remaining work includes three-release lineage, OCR, arbitrary CAD conventions, robust general sheet matching, richer graph inference, independent geometric confirmation, isolated parser resource limits, multiuser auth, Alembic history, multimodal workflow evaluation, a full evaluation UI and PDF reports. Search returns extracts, not generated answers. Use only trusted files on a private workstation. Review decisions are local assertions with a typed name. No external action is taken.
-
-## Interview prompts
-
-- Why separate candidate generation and corroboration? Unsupported verification remains visible, preserving recall and showing which claims need a human.
-- Why similarity registration? Four controls remove mild drafting transforms without allowing unconstrained deformation to conceal a change.
-- Where can the system fail? Repeated IDs, scans and unfamiliar symbols can defeat matching. Expand with independently annotated layouts and per-entity localization metrics before field trials.
-
-## Dependencies
-
-Consult package-lock.json and dependencies.lock. Installed metadata identifies FastAPI, SQLAlchemy and LangGraph as MIT, google-genai as Apache-2.0, pypdf as BSD-3-Clause and ReportLab as BSD. PDFium and its wrapper have separate third-party notices. Review all bundled notices and upstream licenses before distribution. This is a private development package, with no licensing or production certification.
+~~~bash
+python -m pytest -q
+python -m ruff check backend test_desk.py benchmark.py
+npm test
+npm run build
+python benchmark.py
+~~~
